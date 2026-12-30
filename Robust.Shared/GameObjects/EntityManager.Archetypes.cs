@@ -57,9 +57,7 @@ public abstract partial class EntityManager
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
     internal int GetArchetypeIndex(EntityUid uid)
     {
-        // Starlight-start: unsigned so negative ids are rejected too, the jagged array's indexer has no bounds checks.
-        return (uint) uid.Id < (uint) _entArchetypes.Capacity ? _entArchetypes[uid.Id] : NoArchetype;
-        // Starlight-end
+        return (uint) uid.Id < (uint) _entArchetypes.Capacity ? _entArchetypes[uid.Id] : NoArchetype; // Starlight-edit: unsigned so negative ids are rejected too, the jagged array's indexer has no bounds checks.
     }
 
     /// <summary>
